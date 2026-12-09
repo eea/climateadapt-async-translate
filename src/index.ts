@@ -18,11 +18,17 @@ const enabledQueues = readQueuesFromEnv();
 
 const REDIS_HOST = process.env.REDIS_HOST || "0.0.0.0";
 const REDIS_PORT = parseInt(process.env.REDIS_PORT || "6379");
+// Empty means "no auth": ioredis ignores an undefined password, so the same
+// image runs against a Redis started with or without --requirepass. The Plone
+// side reads the same variable name (eea/climateadapt/translation/core.py);
+// both must support it before the server is switched on.
+const REDIS_PASSWORD = process.env.REDIS_PASSWORD || undefined;
 
 const connection = new IORedis({
   maxRetriesPerRequest: null,
   port: REDIS_PORT,
   host: REDIS_HOST,
+  password: REDIS_PASSWORD,
 });
 
 const createQueueMQ = (name: string) =>
@@ -135,6 +141,7 @@ const run = async () => {
   const store = initDeps({
     host: REDIS_HOST,
     port: REDIS_PORT,
+    password: REDIS_PASSWORD,
     bullConnection: connection,
   });
 
