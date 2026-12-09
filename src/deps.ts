@@ -16,6 +16,8 @@ let quotaConnection: IORedis | null = null;
 export function initDeps(opts: {
   host: string;
   port: number;
+  /** undefined / empty = no auth, i.e. a Redis started without --requirepass. */
+  password?: string;
   /** The BullMQ connection, reused for queue objects but not for raw commands. */
   bullConnection: IORedis;
 }): QuotaStore {
@@ -24,6 +26,7 @@ export function initDeps(opts: {
   quotaConnection = new IORedis({
     host: opts.host,
     port: opts.port,
+    password: opts.password,
     maxRetriesPerRequest: null,
   });
   store = new QuotaStore(quotaConnection as unknown as RedisLike, config);

@@ -470,6 +470,7 @@ not caused by bundling (saves are serialised at concurrency 1).
 | `BULL_QUEUE_NAMES_CSV` | — | Must include `etranslation_submit`. |
 | `ENABLED_JOBS` | — | Must include `submit_group` and `translation_failed`. |
 | `PORTAL_URL`, `REDIS_HOST`, `REDIS_PORT`, `TRANSLATION_AUTH_TOKEN` | — | `TRANSLATION_AUTH_TOKEN` is a shared secret; never put it in a commit or an issue. |
+| `REDIS_PASSWORD` | empty - no auth | Set it here **and** on the Plone side (`eea/climateadapt/translation/core.py`) before the server is started with `--requirepass` (the `cca-backend` Helm chart, `redis.auth.enabled`). Empty means the clients send no credential, so one image runs against either kind of server. |
 
 Plone-side: `ETRANSLATION_DISABLE_DAYTIME_DELAY` (bypasses the 19:00–07:00
 window). It must be set on the **web** pods — that is where the delay is
